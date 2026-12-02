@@ -1,6 +1,7 @@
 public class Antylopa extends Zwierze{
     public Antylopa(Swiat swiat, int x, int y) {
         super(swiat, x, y, Gatunek.ANTYLOPA,4,4, "src/ikony/antylopa.png");
+        this.predkosc = 2;
     }
 
     @Override
