@@ -7,7 +7,7 @@ import java.util.Random;
 // Uruchamiac z katalogu glownego repo: java -cp out ZlotyWzorzec [sprawdz|zapisz]
 public class ZlotyWzorzec {
 
-    // w/a/s/d = ruch + tura, '-' = tura bez nowego klawisza (jak "Nastepna tura"), r = tarcza (bez tury)
+    // w/a/s/d = ruch + tura, '-' = "Nastepna tura" (bez ruchu Czlowieka), r = tarcza (bez tury)
     record Scenariusz(String nazwa, long ziarno, String plikStartowy, String ruchy) {}
 
     private static final Path KATALOG = Path.of("testy", "golden");
@@ -71,8 +71,8 @@ public class ZlotyWzorzec {
                 wyjscie.write("[r]\n");
                 continue;
             }
-            if (znak != '-') czlowiek.setWejscie(znak);
-            swiat.wykonajTure();
+            Polecenie polecenie = znak == '-' ? new PolecenieNastepnejTury(swiat, czlowiek) : new PolecenieRuchu(swiat, czlowiek, znak);
+            polecenie.wykonaj();
             serializator.zapisz(swiat, czlowiek, wyjscie);
         }
         return wyjscie.toString();

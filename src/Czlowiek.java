@@ -1,6 +1,7 @@
 public class Czlowiek extends Zwierze{
     private static final String IKONA = "src/ikony/gracz.png";
     private static final String IKONA_TARCZA = "src/ikony/gracz_tarcza.png";
+    private static final char BEZ_RUCHU = '-';
     private StanTarczy tarcza;
     Kierunek kierunek;
     char wejscie;
@@ -8,7 +9,7 @@ public class Czlowiek extends Zwierze{
         super(swiat, x, y, Gatunek.CZLOWIEK, 5, 5, IKONA);
         this.kierunek=Kierunek.brak;
         this.tarcza = new TarczaGotowa(0);
-        this.wejscie='1';
+        this.wejscie=BEZ_RUCHU;
     }
     public Kierunek wybierzKierunekCzlowiek(char wejscie)
     {
@@ -22,6 +23,9 @@ public class Czlowiek extends Zwierze{
    {
        wejscie = c;
    }
+    public void zatrzymaj() {
+        wejscie = BEZ_RUCHU;
+    }
     public void aktywujUmietnosc() {
         zmienStan(tarcza.aktywuj());
     }

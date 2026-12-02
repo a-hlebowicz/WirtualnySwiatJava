@@ -41,7 +41,7 @@ public class Okno extends JFrame implements ObserwatorSwiata {
         pasekMenu.add(menuPlik);
         menuPlik.add(pozycjaMenu("Wczytaj", this::wczytaj));
         menuPlik.add(pozycjaMenu("Zapisz", this::zapisz));
-        pasekMenu.add(pozycjaMenu("Następna tura", new PolecenieNastepnejTury(swiat)));
+        pasekMenu.add(pozycjaMenu("Następna tura", new PolecenieNastepnejTury(swiat, czlowiek)));
         this.setJMenuBar(pasekMenu);
 
         panelPlanszy = new JPanel();
