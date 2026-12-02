@@ -6,19 +6,23 @@ import java.util.List;
 import java.util.Map;
 
 public class Okno extends JFrame implements ObserwatorSwiata {
+    private static final String PUSTE_POLE = "src/ikony/puste.png";
+
     private final JPanel panelPlanszy;
+    private final JLabel[][] pola;
     private final JTextArea poleKomunikatow;
 
     private final Swiat swiat;
     private final Czlowiek czlowiek;
     private final SerializatorSwiata serializator;
-    private final String[][] imagePaths;
+    private final MagazynIkon magazynIkon;
     private final Map<Character, Polecenie> klawisze;
 
-    Okno(Swiat swiat, Czlowiek czlowiek, SerializatorSwiata serializator) {
+    Okno(Swiat swiat, Czlowiek czlowiek, SerializatorSwiata serializator, MagazynIkon magazynIkon) {
         this.swiat = swiat;
         this.czlowiek = czlowiek;
         this.serializator = serializator;
+        this.magazynIkon = magazynIkon;
         this.klawisze = Map.of(
                 'w', new PolecenieRuchu(swiat, czlowiek, 'w'),
                 's', new PolecenieRuchu(swiat, czlowiek, 's'),
@@ -48,7 +52,14 @@ public class Okno extends JFrame implements ObserwatorSwiata {
         poleKomunikatow.setEditable(false);
         this.add(new JScrollPane(poleKomunikatow), BorderLayout.SOUTH);
 
-        imagePaths = new String[21][21];
+        pola = new JLabel[20][20];
+        for (int i = 0; i < 20; i++) {
+            for (int j = 0; j < 20; j++) {
+                pola[i][j] = new JLabel();
+                pola[i][j].setComponentPopupMenu(menuDodawania(i, j));
+                panelPlanszy.add(pola[i][j]);
+            }
+        }
 
         odswiezPlansze();
 
@@ -77,19 +88,14 @@ public class Okno extends JFrame implements ObserwatorSwiata {
     }
 
     private void odswiezPlansze() {
-        ustawSciezki();
-        panelPlanszy.removeAll();
+        Organizm[][] mapaOrganizmow = swiat.getMapaOrganizmow();
         for (int i = 0; i < 20; i++) {
             for (int j = 0; j < 20; j++) {
-                ImageIcon imageIcon = new ImageIcon(imagePaths[i][j]);
-                JLabel label = new JLabel(imageIcon);
-                label.setName(i + "," + j);
-                label.setComponentPopupMenu(menuDodawania(i, j));
-                panelPlanszy.add(label);
+                Organizm organizm = mapaOrganizmow[i + 1][j + 1];
+                String sciezka = organizm == null ? PUSTE_POLE : organizm.ikona;
+                pola[i][j].setIcon(magazynIkon.ikona(sciezka));
             }
         }
-        panelPlanszy.revalidate();
-        panelPlanszy.repaint();
     }
 
     private JPopupMenu menuDodawania(int wiersz, int kolumna) {
@@ -100,19 +106,6 @@ public class Okno extends JFrame implements ObserwatorSwiata {
                     new PolecenieDodania(swiat, gatunek, wiersz, kolumna, this::dopiszKomunikat)));
         }
         return menu;
-    }
-
-    private void ustawSciezki() {
-        Organizm[][] mapaOrganizmow = swiat.getMapaOrganizmow();
-        for (int i = 0; i < 20; i++) {
-            for (int j = 0; j < 20; j++) {
-                if (mapaOrganizmow[i + 1][j + 1] == null) {
-                    imagePaths[i][j] = "src/ikony/puste.png";
-                } else {
-                    imagePaths[i][j] = mapaOrganizmow[i + 1][j + 1].ikona;
-                }
-            }
-        }
     }
 
     private void zapisz() {
