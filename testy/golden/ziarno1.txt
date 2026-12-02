@@ -1,6 +1,6 @@
 == start
 0
-X 5 8 5 0 0
+X 6 9 5 0 0
 J 1 7 99 0
 A 3 15 4 0
 B 4 16 99 0
@@ -24,7 +24,7 @@ M 19 14 0 0
 K
 == tura 1
 1
-X 5 8 5 1 0
+X 6 9 5 1 0
 J 1 7 99 1
 A 3 15 4 1
 B 4 16 99 1
@@ -50,7 +50,7 @@ K
 BarszczSosnowskiego:atakuje 
 Antylopa:zatruty 
 2
-X 4 8 5 2 0
+X 5 9 5 2 0
 J 1 7 99 2
 B 4 16 99 2
 J 6 15 99 2
@@ -74,7 +74,7 @@ K
 == tura 3
 Trawa:sie rozprzestrzenil
 3
-X 4 9 5 3 0
+X 5 10 5 3 0
 J 1 7 99 3
 B 4 16 99 3
 J 6 15 99 3
@@ -98,7 +98,7 @@ M 19 14 0 3
 K
 == tura 4
 4
-X 4 10 5 4 0
+X 5 11 5 4 0
 J 1 7 99 4
 B 4 16 99 4
 J 6 15 99 4
@@ -122,7 +122,7 @@ L 20 10 3 4
 K
 == tura 5
 5
-X 5 10 5 5 0
+X 6 11 5 5 0
 J 1 7 99 5
 B 4 16 99 5
 J 6 15 99 5
@@ -147,7 +147,7 @@ K
 == tura 6
 Trawa:sie rozprzestrzenil
 6
-X 6 10 5 6 0
+X 7 11 5 6 0
 J 1 7 99 6
 B 4 16 99 6
 J 6 15 99 6
@@ -172,7 +172,7 @@ M 19 14 0 6
 K
 == tura 7
 7
-X 6 9 5 7 0
+X 7 10 5 7 0
 J 1 7 99 7
 B 4 16 99 7
 J 6 15 99 7
@@ -200,7 +200,7 @@ Trawa:sie rozprzestrzenil
 Mlecz:sie rozprzestrzenil
 Guarana:sie rozprzestrzenil
 8
-X 6 8 5 8 0
+X 7 9 5 8 0
 J 1 7 99 8
 B 4 16 99 8
 J 6 15 99 8
@@ -230,7 +230,7 @@ K
 == tura 9
 Czlowiek:pozostalo 4 tur umiejetnosci
 9
-X 5 8 5 9 9
+X 6 9 5 9 9
 J 1 7 99 9
 B 4 16 99 9
 J 6 15 99 9
@@ -259,7 +259,7 @@ K
 == tura 10
 Czlowiek:pozostalo 3 tur umiejetnosci
 10
-X 5 9 5 10 8
+X 6 10 5 10 8
 J 1 7 99 10
 B 4 16 99 10
 W 6 11 9 10
@@ -288,7 +288,7 @@ K
 == tura 11
 Czlowiek:pozostalo 2 tur umiejetnosci
 11
-X 6 9 5 11 7
+X 7 10 5 11 7
 J 1 7 99 11
 B 4 16 99 11
 W 5 11 9 11
@@ -317,7 +317,7 @@ K
 == tura 12
 Czlowiek:pozostalo 1 tur umiejetnosci
 12
-X 6 8 5 12 6
+X 7 9 5 12 6
 J 1 7 99 12
 B 4 16 99 12
 W 5 10 9 12
@@ -346,7 +346,7 @@ K
 == tura 13
 Czlowiek:pozostalo 5 do odnowienia umiejetnosci
 13
-X 6 7 5 13 5
+X 7 8 5 13 5
 J 1 7 99 13
 B 4 16 99 13
 W 5 9 9 13
@@ -377,7 +377,7 @@ Czlowiek:pozostalo 4 do odnowienia umiejetnosci
 Mlecz:sie rozprzestrzenil
 BarszczSosnowskiego:sie rozprzestrzenil
 14
-X 6 6 5 14 4
+X 7 7 5 14 4
 J 1 7 99 14
 W 4 9 9 14
 B 4 16 99 14
@@ -411,7 +411,7 @@ Antylopa:atakuje
 Owca:przegrywa 
 Mlecz:sie rozprzestrzenil
 15
-X 5 6 5 15 3
+X 6 7 5 15 3
 J 1 7 99 15
 W 4 8 9 15
 B 4 16 99 15
@@ -446,7 +446,7 @@ Mlecz:przegrywa
 Trawa:sie rozprzestrzenil
 Mlecz:sie rozprzestrzenil
 16
-X 5 7 5 16 2
+X 6 8 5 16 2
 J 1 7 99 16
 B 4 16 99 16
 W 5 8 9 16
@@ -477,10 +477,12 @@ M 20 14 0 0
 K
 == tura 17
 Czlowiek:pozostalo 1 do odnowienia umiejetnosci
+Czlowiek:atakuje 
+Wilk:wygrywa 
 Trawa:sie rozprzestrzenil
 Trawa:sie rozprzestrzenil
 17
-X 4 7 5 17 1
+X 6 8 5 17 1
 J 1 7 99 17
 W 4 8 9 17
 B 4 16 99 17
@@ -512,10 +514,8 @@ O 20 8 4 17
 M 20 14 0 1
 K
 == tura 18
-Czlowiek:atakuje 
-Wilk:wygrywa 
 18
-X 4 7 5 18 1
+X 6 8 -1 17 1
 J 1 7 99 18
 W 4 9 9 18
 B 4 16 99 18
@@ -551,7 +551,7 @@ Wilk:atakuje
 Mlecz:przegrywa 
 Mlecz:sie rozprzestrzenil
 19
-X 4 7 -1 18 1
+X 6 8 -1 17 1
 J 1 7 99 19
 W 4 8 9 19
 B 4 16 99 19
@@ -585,7 +585,7 @@ K
 == tura 20
 Mlecz:sie rozprzestrzenil
 20
-X 4 7 -1 18 1
+X 6 8 -1 17 1
 J 1 7 99 20
 W 3 8 9 20
 B 4 16 99 20
@@ -620,7 +620,7 @@ K
 == tura 21
 WilczeJagody:sie rozprzestrzenil
 21
-X 4 7 -1 18 1
+X 6 8 -1 17 1
 J 1 7 99 21
 W 2 8 9 21
 B 4 16 99 21
@@ -656,7 +656,7 @@ K
 == tura 22
 Mlecz:sie rozprzestrzenil
 22
-X 4 7 -1 18 1
+X 6 8 -1 17 1
 J 1 7 99 22
 W 3 8 9 22
 B 4 16 99 22
@@ -693,7 +693,7 @@ K
 == tura 23
 Mlecz:sie rozprzestrzenil
 23
-X 4 7 -1 18 1
+X 6 8 -1 17 1
 J 1 7 99 23
 W 3 7 9 23
 B 4 16 99 23
@@ -731,7 +731,7 @@ K
 == tura 24
 Mlecz:sie rozprzestrzenil
 24
-X 4 7 -1 18 1
+X 6 8 -1 17 1
 J 1 7 99 24
 W 2 7 9 24
 B 4 16 99 24
@@ -769,7 +769,7 @@ M 20 14 0 8
 K
 == tura 25
 25
-X 4 7 -1 18 1
+X 6 8 -1 17 1
 J 1 7 99 25
 W 2 8 9 25
 B 4 16 99 25
@@ -807,7 +807,7 @@ M 20 14 0 9
 K
 == tura 26
 26
-X 4 7 -1 18 1
+X 6 8 -1 17 1
 J 1 7 99 26
 W 2 9 9 26
 B 4 16 99 26
@@ -845,7 +845,7 @@ M 20 14 0 10
 K
 == tura 27
 27
-X 4 7 -1 18 1
+X 6 8 -1 17 1
 J 1 7 99 27
 W 2 10 9 27
 B 4 16 99 27
@@ -885,7 +885,7 @@ K
 WilczeJagody:sie rozprzestrzenil
 Guarana:sie rozprzestrzenil
 28
-X 4 7 -1 18 1
+X 6 8 -1 17 1
 J 1 7 99 28
 J 1 8 99 0
 W 1 10 9 28
@@ -930,7 +930,7 @@ BarszczSosnowskiego:sie rozprzestrzenil
 Mlecz:sie rozprzestrzenil
 Mlecz:sie rozprzestrzenil
 29
-X 4 7 -1 18 1
+X 6 8 -1 17 1
 J 1 7 99 29
 J 1 8 99 1
 W 1 9 9 29
@@ -980,7 +980,7 @@ Trawa:sie rozprzestrzenil
 Mlecz:sie rozprzestrzenil
 Mlecz:sie rozprzestrzenil
 30
-X 4 7 -1 18 1
+X 6 8 -1 17 1
 J 1 7 99 30
 J 1 8 99 2
 B 4 16 99 30
@@ -1027,7 +1027,7 @@ M 20 14 0 14
 K
 == tura 31
 31
-X 4 7 -1 18 1
+X 6 8 -1 17 1
 J 1 7 99 31
 J 1 8 99 3
 B 4 16 99 31
@@ -1081,7 +1081,7 @@ Mlecz:sie rozprzestrzenil
 WilczeJagody:sie rozprzestrzenil
 BarszczSosnowskiego:sie rozprzestrzenil
 32
-X 4 7 -1 18 1
+X 6 8 -1 17 1
 J 1 7 99 32
 J 1 8 99 4
 J 2 8 99 0
@@ -1132,7 +1132,7 @@ Owca:atakuje
 Mlecz:przegrywa 
 WilczeJagody:sie rozprzestrzenil
 33
-X 4 7 -1 18 1
+X 6 8 -1 17 1
 J 1 7 99 33
 J 1 8 99 5
 J 1 9 99 0
@@ -1180,7 +1180,7 @@ M 20 15 0 1
 K
 == tura 34
 34
-X 4 7 -1 18 1
+X 6 8 -1 17 1
 J 1 7 99 34
 J 1 8 99 6
 J 1 9 99 1
@@ -1231,7 +1231,7 @@ Trawa:sie rozprzestrzenil
 Trawa:sie rozprzestrzenil
 Mlecz:sie rozprzestrzenil
 35
-X 4 7 -1 18 1
+X 6 8 -1 17 1
 J 1 7 99 35
 J 1 8 99 7
 J 1 9 99 2
@@ -1286,7 +1286,7 @@ Guarana:przegrywa
 Guarana:sie rozprzestrzenil
 BarszczSosnowskiego:sie rozprzestrzenil
 36
-X 4 7 -1 18 1
+X 6 8 -1 17 1
 J 1 7 99 36
 J 1 8 99 8
 J 1 9 99 3
@@ -1339,7 +1339,7 @@ K
 == tura 37
 Guarana:sie rozprzestrzenil
 37
-X 4 7 -1 18 1
+X 6 8 -1 17 1
 J 1 7 99 37
 J 1 8 99 9
 J 1 9 99 4
@@ -1396,7 +1396,7 @@ Guarana:przegrywa
 Owca:atakuje 
 Mlecz:przegrywa 
 38
-X 4 7 -1 18 1
+X 6 8 -1 17 1
 J 1 7 99 38
 J 1 8 99 10
 J 1 9 99 5
@@ -1454,7 +1454,7 @@ BarszczSosnowskiego:sie rozprzestrzenil
 BarszczSosnowskiego:atakuje 
 Wilk:zatruty 
 39
-X 4 7 -1 18 1
+X 6 8 -1 17 1
 J 1 7 99 39
 J 1 8 99 11
 J 1 9 99 6
@@ -1510,7 +1510,7 @@ Mlecz:przegrywa
 Mlecz:sie rozprzestrzenil
 WilczeJagody:sie rozprzestrzenil
 40
-X 4 7 -1 18 1
+X 6 8 -1 17 1
 J 1 7 99 40
 J 1 8 99 12
 J 1 9 99 7
@@ -1567,7 +1567,7 @@ Mlecz:przegrywa
 Trawa:sie rozprzestrzenil
 Trawa:sie rozprzestrzenil
 41
-X 4 7 -1 18 1
+X 6 8 -1 17 1
 J 1 7 99 41
 J 1 8 99 13
 J 1 9 99 8
@@ -1624,7 +1624,7 @@ Owca:atakuje
 Mlecz:przegrywa 
 Trawa:sie rozprzestrzenil
 42
-X 4 7 -1 18 1
+X 6 8 -1 17 1
 J 1 7 99 42
 J 1 8 99 14
 J 1 9 99 9
@@ -1680,7 +1680,7 @@ K
 Trawa:sie rozprzestrzenil
 Mlecz:sie rozprzestrzenil
 43
-X 4 7 -1 18 1
+X 6 8 -1 17 1
 J 1 7 99 43
 J 1 8 99 15
 J 1 9 99 10
@@ -1743,7 +1743,7 @@ Mlecz:sie rozprzestrzenil
 Mlecz:sie rozprzestrzenil
 Mlecz:sie rozprzestrzenil
 44
-X 4 7 -1 18 1
+X 6 8 -1 17 1
 J 1 7 99 44
 J 1 8 99 16
 J 1 9 99 11
@@ -1806,7 +1806,7 @@ BarszczSosnowskiego:sie rozprzestrzenil
 Trawa:sie rozprzestrzenil
 Mlecz:sie rozprzestrzenil
 45
-X 4 7 -1 18 1
+X 6 8 -1 17 1
 J 1 7 99 45
 J 1 8 99 17
 J 1 9 99 12
@@ -1870,7 +1870,7 @@ K
 == tura 46
 Trawa:sie rozprzestrzenil
 46
-X 4 7 -1 18 1
+X 6 8 -1 17 1
 J 1 7 99 46
 J 1 8 99 18
 J 1 9 99 13
@@ -1938,7 +1938,7 @@ Mlecz:przegrywa
 Trawa:sie rozprzestrzenil
 Guarana:sie rozprzestrzenil
 47
-X 4 7 -1 18 1
+X 6 8 -1 17 1
 J 1 7 99 47
 J 1 8 99 19
 J 1 9 99 14
@@ -2003,7 +2003,7 @@ M 20 12 0 7
 K
 == tura 48
 48
-X 4 7 -1 18 1
+X 6 8 -1 17 1
 J 1 7 99 48
 J 1 8 99 20
 J 1 9 99 15
@@ -2075,7 +2075,7 @@ Trawa:sie rozprzestrzenil
 Mlecz:sie rozprzestrzenil
 BarszczSosnowskiego:sie rozprzestrzenil
 49
-X 4 7 -1 18 1
+X 6 8 -1 17 1
 J 1 7 99 49
 J 1 8 99 21
 J 1 9 99 16
@@ -2154,7 +2154,7 @@ Trawa:sie rozprzestrzenil
 Mlecz:sie rozprzestrzenil
 Mlecz:sie rozprzestrzenil
 50
-X 4 7 -1 18 1
+X 6 8 -1 17 1
 J 1 7 99 50
 J 1 8 99 22
 J 1 9 99 17
@@ -2238,7 +2238,7 @@ BarszczSosnowskiego:sie rozprzestrzenil
 Trawa:sie rozprzestrzenil
 Guarana:sie rozprzestrzenil
 51
-X 4 7 -1 18 1
+X 6 8 -1 17 1
 J 1 7 99 51
 J 1 8 99 23
 J 1 9 99 18
@@ -2323,7 +2323,7 @@ Mlecz:przegrywa
 Trawa:sie rozprzestrzenil
 Mlecz:sie rozprzestrzenil
 52
-X 4 7 -1 18 1
+X 6 8 -1 17 1
 J 1 7 99 52
 J 1 8 99 24
 J 1 9 99 19
@@ -2407,7 +2407,7 @@ K
 Owca:atakuje 
 Mlecz:przegrywa 
 53
-X 4 7 -1 18 1
+X 6 8 -1 17 1
 J 1 7 99 53
 J 1 8 99 25
 J 1 9 99 20
@@ -2490,7 +2490,7 @@ K
 Mlecz:sie rozprzestrzenil
 Trawa:sie rozprzestrzenil
 54
-X 4 7 -1 18 1
+X 6 8 -1 17 1
 J 1 7 99 54
 J 1 8 99 26
 J 1 9 99 21
@@ -2582,7 +2582,7 @@ Mlecz:sie rozprzestrzenil
 Mlecz:sie rozprzestrzenil
 Mlecz:sie rozprzestrzenil
 55
-X 4 7 -1 18 1
+X 6 8 -1 17 1
 J 1 7 99 55
 J 1 8 99 27
 J 1 9 99 22
@@ -2673,7 +2673,7 @@ K
 Mlecz:sie rozprzestrzenil
 Trawa:sie rozprzestrzenil
 56
-X 4 7 -1 18 1
+X 6 8 -1 17 1
 J 1 7 99 56
 J 1 8 99 28
 J 1 9 99 23
@@ -2772,7 +2772,7 @@ Mlecz:sie rozprzestrzenil
 Mlecz:sie rozprzestrzenil
 Mlecz:sie rozprzestrzenil
 57
-X 4 7 -1 18 1
+X 6 8 -1 17 1
 J 1 7 99 57
 J 1 8 99 29
 J 1 9 99 24
@@ -2868,7 +2868,7 @@ Mlecz:sie rozprzestrzenil
 Mlecz:sie rozprzestrzenil
 Trawa:sie rozprzestrzenil
 58
-X 4 7 -1 18 1
+X 6 8 -1 17 1
 J 1 7 99 58
 J 1 8 99 30
 J 1 9 99 25
@@ -2972,7 +2972,7 @@ Mlecz:sie rozprzestrzenil
 Mlecz:sie rozprzestrzenil
 Mlecz:sie rozprzestrzenil
 59
-X 4 7 -1 18 1
+X 6 8 -1 17 1
 J 1 7 99 59
 J 1 8 99 31
 J 1 9 99 26
@@ -3084,7 +3084,7 @@ Mlecz:sie rozprzestrzenil
 Mlecz:sie rozprzestrzenil
 Mlecz:sie rozprzestrzenil
 60
-X 4 7 -1 18 1
+X 6 8 -1 17 1
 J 1 7 99 60
 J 1 8 99 32
 J 1 9 99 27
@@ -3195,7 +3195,7 @@ Trawa:sie rozprzestrzenil
 Mlecz:sie rozprzestrzenil
 Trawa:sie rozprzestrzenil
 61
-X 4 7 -1 18 1
+X 6 8 -1 17 1
 J 1 7 99 61
 J 1 8 99 33
 J 1 9 99 28
@@ -3309,7 +3309,7 @@ Mlecz:sie rozprzestrzenil
 Mlecz:sie rozprzestrzenil
 Mlecz:sie rozprzestrzenil
 62
-X 4 7 -1 18 1
+X 6 8 -1 17 1
 J 1 7 99 62
 J 1 8 99 34
 J 1 9 99 29
@@ -3426,7 +3426,7 @@ Trawa:sie rozprzestrzenil
 Mlecz:sie rozprzestrzenil
 Mlecz:sie rozprzestrzenil
 63
-X 4 7 -1 18 1
+X 6 8 -1 17 1
 J 1 7 99 63
 J 1 8 99 35
 J 1 9 99 30
@@ -3546,7 +3546,7 @@ BarszczSosnowskiego:sie rozprzestrzenil
 Mlecz:sie rozprzestrzenil
 Trawa:sie rozprzestrzenil
 64
-X 4 7 -1 18 1
+X 6 8 -1 17 1
 J 1 7 99 64
 J 1 8 99 36
 J 1 9 99 31

@@ -50,7 +50,7 @@ public class ZlotyWzorzec {
         StringWriter wyjscie = new StringWriter();
         Random rand = new Random(s.ziarno());
         Swiat swiat = new Swiat(20, 20, rand);
-        Czlowiek czlowiek = new Czlowiek(swiat, rand.nextInt(20), rand.nextInt(20));
+        Czlowiek czlowiek = new Czlowiek(swiat, rand.nextInt(20) + 1, rand.nextInt(20) + 1);
         swiat.dodajCzlowieka(czlowiek);
         swiat.ustawSwiat();
         SerializatorSwiata serializator = new SerializatorSwiata();
