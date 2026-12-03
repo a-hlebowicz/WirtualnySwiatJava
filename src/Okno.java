@@ -1,26 +1,34 @@
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
+import java.io.*;
+import java.util.List;
+import java.util.Map;
 
-public class Okno extends JFrame implements ActionListener, KeyListener {
-    JMenuBar menuBar;
-    JMenu fileMenu;
-    JMenuItem loadItem;
-    JMenuItem saveItem;
-    JMenuItem nextTurnItem;
-    JPanel boardPanel;
-    JTextArea textArea;
-    JScrollPane scrollPane;
+public class Okno extends JFrame implements ObserwatorSwiata {
+    private static final String PUSTE_POLE = "src/ikony/puste.png";
+
+    private final JPanel panelPlanszy;
+    private final JLabel[][] pola;
+    private final JTextArea poleKomunikatow;
 
     private final Swiat swiat;
     private final Czlowiek czlowiek;
-    private final String[][] imagePaths;
+    private final SerializatorSwiata serializator;
+    private final MagazynIkon magazynIkon;
+    private final Map<Character, Polecenie> klawisze;
 
-    private final String[] dostepneOrganizmy = {"Owca", "Wilk", "Antylopa", "Zolw","Lis" , "Trawa", "Mlecz", "Guarana", "WilczeJagody", "BarszczSosnowskiego"};
-
-    Okno(Swiat swiat, Czlowiek czlowiek) {
+    Okno(Swiat swiat, Czlowiek czlowiek, SerializatorSwiata serializator, MagazynIkon magazynIkon) {
         this.swiat = swiat;
         this.czlowiek = czlowiek;
+        this.serializator = serializator;
+        this.magazynIkon = magazynIkon;
+        this.klawisze = Map.of(
+                'w', new PolecenieRuchu(swiat, czlowiek, 'w'),
+                's', new PolecenieRuchu(swiat, czlowiek, 's'),
+                'a', new PolecenieRuchu(swiat, czlowiek, 'a'),
+                'd', new PolecenieRuchu(swiat, czlowiek, 'd'),
+                'r', new PolecenieTarczy(czlowiek, this::dopiszKomunikat));
         this.setTitle("Wirtualny Świat");
         this.setSize(553, 762);
         this.setResizable(false);
@@ -28,133 +36,109 @@ public class Okno extends JFrame implements ActionListener, KeyListener {
         this.getContentPane().setBackground(new Color(255, 255, 255));
         this.setLayout(new BorderLayout());
 
-        // Menu bar
-        menuBar = new JMenuBar();
-        fileMenu = new JMenu("Plik");
-        menuBar.add(fileMenu);
-        loadItem = new JMenuItem("Wczytaj");
-        saveItem = new JMenuItem("Zapisz");
-        loadItem.addActionListener(this);
-        saveItem.addActionListener(this);
-        fileMenu.add(loadItem);
-        fileMenu.add(saveItem);
-        nextTurnItem = new JMenuItem("Następna tura");
-        nextTurnItem.addActionListener(this);
-        menuBar.add(nextTurnItem);
-        this.setJMenuBar(menuBar);
+        JMenuBar pasekMenu = new JMenuBar();
+        JMenu menuPlik = new JMenu("Plik");
+        pasekMenu.add(menuPlik);
+        menuPlik.add(pozycjaMenu("Wczytaj", this::wczytaj));
+        menuPlik.add(pozycjaMenu("Zapisz", this::zapisz));
+        pasekMenu.add(pozycjaMenu("Następna tura", new PolecenieNastepnejTury(swiat, czlowiek)));
+        this.setJMenuBar(pasekMenu);
 
-        // Panel planszy
-        boardPanel = new JPanel();
-        boardPanel.setLayout(new GridLayout(20, 20));
-        this.add(boardPanel, BorderLayout.CENTER);
+        panelPlanszy = new JPanel();
+        panelPlanszy.setLayout(new GridLayout(20, 20));
+        this.add(panelPlanszy, BorderLayout.CENTER);
 
-        // Pole tekstowe do komunikatów
-        textArea = new JTextArea(10, 30);
-        textArea.setEditable(false);
-        scrollPane = new JScrollPane(textArea);
-        this.add(scrollPane, BorderLayout.SOUTH);
+        poleKomunikatow = new JTextArea(10, 30);
+        poleKomunikatow.setEditable(false);
+        this.add(new JScrollPane(poleKomunikatow), BorderLayout.SOUTH);
 
-        imagePaths = new String[21][21];
+        pola = new JLabel[20][20];
+        for (int i = 0; i < 20; i++) {
+            for (int j = 0; j < 20; j++) {
+                pola[i][j] = new JLabel();
+                pola[i][j].setComponentPopupMenu(menuDodawania(i, j));
+                panelPlanszy.add(pola[i][j]);
+            }
+        }
 
-        updateBoard();
+        odswiezPlansze();
 
-
-        this.addKeyListener(this);
+        this.addKeyListener(new KeyAdapter() {
+            @Override
+            public void keyPressed(KeyEvent e) {
+                Polecenie polecenie = klawisze.get(e.getKeyChar());
+                if (polecenie != null) wykonaj(polecenie);
+            }
+        });
         this.setFocusable(true);
         this.requestFocusInWindow();
 
         this.setVisible(true);
     }
 
-    private void updateBoard() {
-        ustawSciezki();
-        boardPanel.removeAll();
-        for (int i = 0; i < 20; i++) {
-            for (int j = 0; j < 20; j++) {
-                ImageIcon imageIcon = new ImageIcon(imagePaths[i][j]);
-                JLabel label = new JLabel(imageIcon);
-                label.setName(i + "," + j);
-
-                JPopupMenu popupMenu = getjPopupMenu(i, j);
-                label.setComponentPopupMenu(popupMenu);
-
-                boardPanel.add(label);
-            }
-        }
-        boardPanel.revalidate();
-        boardPanel.repaint();
+    private JMenuItem pozycjaMenu(String nazwa, Polecenie polecenie) {
+        JMenuItem pozycja = new JMenuItem(nazwa);
+        pozycja.addActionListener(e -> wykonaj(polecenie));
+        return pozycja;
     }
 
-    private JPopupMenu getjPopupMenu(int i, int j) {
-        JPopupMenu popupMenu = new JPopupMenu();
-        for (String organizm : dostepneOrganizmy) {
-            JMenuItem menuItem = new JMenuItem("Dodaj " + organizm);
-            final int x = i;
-            final int y = j;
-            menuItem.addActionListener(e -> {
-                swiat.dodajOrganizm(Zamiana.naSymbol(organizm), x + 1, y + 1);
-                appendToTextArea("Dodaj " + organizm + " do pola o koordynatach: " + x + "," + y);
-            });
-            popupMenu.add(menuItem);
-        }
-        return popupMenu;
+    private void wykonaj(Polecenie polecenie) {
+        polecenie.wykonaj();
+        odswiezPlansze();
     }
 
-    private void ustawSciezki() {
+    private void odswiezPlansze() {
         Organizm[][] mapaOrganizmow = swiat.getMapaOrganizmow();
         for (int i = 0; i < 20; i++) {
             for (int j = 0; j < 20; j++) {
-                if (mapaOrganizmow[i + 1][j + 1] == null) {
-                    imagePaths[i][j] = "src/ikony/puste.png";
-                } else {
-                    imagePaths[i][j] = mapaOrganizmow[i + 1][j + 1].ikona;
-                }
+                Organizm organizm = mapaOrganizmow[i + 1][j + 1];
+                String sciezka = organizm == null ? PUSTE_POLE : organizm.ikona;
+                pola[i][j].setIcon(magazynIkon.ikona(sciezka));
             }
         }
     }
 
-    
+    private JPopupMenu menuDodawania(int wiersz, int kolumna) {
+        JPopupMenu menu = new JPopupMenu();
+        for (Gatunek gatunek : Gatunek.values()) {
+            if (!gatunek.dodawalny()) continue;
+            menu.add(pozycjaMenu("Dodaj " + gatunek.nazwa(),
+                    new PolecenieDodania(swiat, gatunek, wiersz, kolumna, this::dopiszKomunikat)));
+        }
+        return menu;
+    }
 
-    @Override
-    public void actionPerformed(ActionEvent e) {
-        if (e.getSource() == loadItem) {
-            swiat.wczytajZPliku(czlowiek);
-            appendToTextArea("Wczytano stan gry.");
-        } else if (e.getSource() == saveItem) {
-            swiat.zapiszDoPliku(czlowiek);
-            appendToTextArea("Zapisano stan gry.");
-        } else if (e.getSource() == nextTurnItem) {
-            swiat.wykonajTure(this);
-            updateBoard();
+    private void zapisz() {
+        JFileChooser wybor = new JFileChooser(".");
+        if (wybor.showSaveDialog(this) != JFileChooser.APPROVE_OPTION) return;
+        try (Writer plik = new FileWriter(wybor.getSelectedFile())) {
+            serializator.zapisz(swiat, czlowiek, plik);
+            dopiszKomunikat("Zapisano stan gry.");
+        } catch (IOException ex) {
+            dopiszKomunikat("Nie udało się zapisać pliku: " + ex.getMessage());
+        }
+    }
+
+    private void wczytaj() {
+        JFileChooser wybor = new JFileChooser(".");
+        if (wybor.showOpenDialog(this) != JFileChooser.APPROVE_OPTION) return;
+        try (Reader plik = new FileReader(wybor.getSelectedFile())) {
+            serializator.wczytaj(swiat, czlowiek, plik);
+            dopiszKomunikat("Wczytano stan gry.");
+        } catch (IOException ex) {
+            dopiszKomunikat("Nie udało się wczytać pliku: " + ex.getMessage());
         }
     }
 
     @Override
-    public void keyTyped(KeyEvent e) {
-
-    }
-
-    @Override
-    public void keyPressed(KeyEvent e) {
-        if (e.getKeyChar() == 'w' || e.getKeyChar() == 's' || e.getKeyChar() == 'a' || e.getKeyChar() == 'd') {
-            czlowiek.setWejscie(e.getKeyChar());
-            swiat.wykonajTure(this);
-            updateBoard();
-        }
-        if (e.getKeyChar() == 'r') {
-            czlowiek.aktywujUmietnosc();
-            appendToTextArea("Człowiek aktywował umiejętność.");
+    public void poTurze(int tura, List<String> komunikaty) {
+        dopiszKomunikat("\n" + "tura " + tura);
+        for (String komunikat : komunikaty) {
+            dopiszKomunikat(komunikat);
         }
     }
 
-    @Override
-    public void keyReleased(KeyEvent e) {
-
+    private void dopiszKomunikat(String komunikat) {
+        poleKomunikatow.append(komunikat + "\n");
     }
-
-    public void appendToTextArea(String message) {
-        textArea.append(message + "\n");
-    }
-
-
 }

@@ -1,12 +1,15 @@
 public class Czlowiek extends Zwierze{
-    int umiejetnosc;
+    private static final String IKONA = "src/ikony/gracz.png";
+    private static final String IKONA_TARCZA = "src/ikony/gracz_tarcza.png";
+    private static final char BEZ_RUCHU = '-';
+    private StanTarczy tarcza;
     Kierunek kierunek;
     char wejscie;
     public Czlowiek(Swiat swiat, int x, int y) {
-        super(swiat, x, y, 'X', 5, 5, "src/ikony/gracz.png");
+        super(swiat, x, y, Gatunek.CZLOWIEK, 5, 5, IKONA);
         this.kierunek=Kierunek.brak;
-        this.umiejetnosc=0;
-        this.wejscie='1';
+        this.tarcza = new TarczaGotowa(0);
+        this.wejscie=BEZ_RUCHU;
     }
     public Kierunek wybierzKierunekCzlowiek(char wejscie)
     {
@@ -20,58 +23,55 @@ public class Czlowiek extends Zwierze{
    {
        wejscie = c;
    }
-   public void aktywujUmietnosc() {
-        if (umiejetnosc<2) {
-            umiejetnosc = 10;
-            ikona = "src/ikony/gracz_tarcza.png";
-        }
+    public void zatrzymaj() {
+        wejscie = BEZ_RUCHU;
     }
-   public int getUmiejetnosc() {
-        return umiejetnosc;
+    public void aktywujUmietnosc() {
+        zmienStan(tarcza.aktywuj());
     }
-@Override
-   public void kolizja(Organizm atakujacy) {
-        if (umiejetnosc < 6) super.kolizja(atakujacy);
-	else {
+    public int getUmiejetnosc() {
+        return tarcza.licznik();
+    }
+    public void setUmiejetnosc(int umiejetnosc) {
+        this.tarcza = StanTarczy.zLicznika(umiejetnosc);
+    }
+
+    private void zmienStan(StanTarczy nowy) {
+        if (nowy == tarcza) return;
+        tarcza = nowy;
+        ikona = tarcza.chroni() ? IKONA_TARCZA : IKONA;
+    }
+
+    @Override
+    public void kolizja(Organizm atakujacy) {
+        if (!tarcza.chroni()) super.kolizja(atakujacy);
+        else {
             swiat.tarczaPrzegon(atakujacy);
             swiat.komunikat(this, "przegania tarcza ");
         }
     }
 
     @Override
-    public void akcja() {
-        if (umiejetnosc > 1) {
-            umiejetnosc--;
-            String napis = "pozostalo ";
-            if (umiejetnosc > 5) { napis = napis + (umiejetnosc-5); napis = napis + " tur umiejetnosci";  ikona = "src/ikony/gracz_tarcza.png";}
-            else { napis = napis + (umiejetnosc); napis = napis + " do odnowienia umiejetnosci"; ikona="src/ikony/gracz.png";}
+    protected void przedRuchem() {
+        zmienStan(tarcza.poTurze(napis -> swiat.komunikat(this, napis)));
+    }
 
-            swiat.komunikat(this, napis);
-        }
-        if (getWiek() == 0) {
-            postarzWiek();
-            return;
-        }
-        postarzWiek();
+    @Override
+    protected koordynaty wybierzPole() {
         kierunek = wybierzKierunekCzlowiek(wejscie);
         int x1 = 0, y1 = 0;
         if (kierunek == Kierunek.brak) {
             swiat.komunikat(this, "nie moze sie ruszyc ");
-            return;
+            return null;
         }
         if (kierunek == Kierunek.gora) x1 = -1;
         if (kierunek == Kierunek.dol)x1 = 1;
         if (kierunek == Kierunek.lewo)y1 = -1;
         if (kierunek == Kierunek.prawo)y1 = 1;
-        if (!swiat.czyRuchMozliwy(getX()+x1, getY()+y1)){swiat.komunikat(this,"Czlowiek chce wyjsc poza plansze ");return; }
-        if (swiat.getMapaOrganizmow()[getX() + x1][getY() + y1] == null)swiat.przestawOrganizm(this, getX() + x1, getY() + y1);
-        else {
-            Organizm inny = swiat.getMapaOrganizmow()[getX() + x1][getY() + y1];
-            inny.kolizja(this);
-        }
-    }
-
-    public void setUmiejetnosc(int umiejetnosc) {
-        this.umiejetnosc=umiejetnosc;
+        if (!swiat.czyRuchMozliwy(getX()+x1, getY()+y1)){swiat.komunikat(this,"Czlowiek chce wyjsc poza plansze ");return null; }
+        koordynaty pole = new koordynaty();
+        pole.x = getX() + x1;
+        pole.y = getY() + y1;
+        return pole;
     }
 }

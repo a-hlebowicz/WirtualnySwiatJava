@@ -1,16 +1,13 @@
-import java.util.Random;
-
 public abstract class Roslina extends Organizm {
     private static final int SZANSA_NA_ROZPRZESTRZENIENIE = 20;
-    private final Random rand = new Random();
 
 
-    public Roslina(Swiat swiat, int x, int y, char symbol, int sila,String ikona) {
-        super(swiat, x, y, symbol, sila, 0, ikona);
+    public Roslina(Swiat swiat, int x, int y, Gatunek gatunek, int sila,String ikona) {
+        super(swiat, x, y, gatunek, sila, 0, ikona);
     }
 
     public void akcja() {
-        boolean czyRozprzestrzeni = rand.nextInt(SZANSA_NA_ROZPRZESTRZENIENIE) == 0;
+        boolean czyRozprzestrzeni = swiat.getRand().nextInt(SZANSA_NA_ROZPRZESTRZENIENIE) == 0;
         if (getWiek() <= 0) {
             postarzWiek();
             return;
@@ -35,8 +32,12 @@ public abstract class Roslina extends Organizm {
         } else if (getSila() < inny.getSila()) {
             swiat.komunikat(inny, "atakuje ");
             swiat.komunikat(this, "przegrywa ");
+            poZjedzeniu(inny);
             swiat.zastapOrganizm(inny, this);
         }
+    }
+
+    protected void poZjedzeniu(Organizm zjadajacy) {
     }
 }
 
